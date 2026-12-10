@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رسالة · Risala</title>
+<meta name="claude:search" content="مولّد رسائل وتقارير أولياء الأمور ثنائي اللغة بالعربية والإنجليزية: اختر ملاحظات سريعة عن الطالب فتتحول إلى رسالة مهذبة جاهزة، وتعمل محلياً بدون إرسال بيانات.">
+<style>
+:root{--bg:#fff;--bg2:#f5f5f7;--fg:#1d1d1f;--mut:#6e6e73;--bd:#d2d2d7;--card:#fff;--blue:#0071e3;--ok:#248a3d;--warn:#b25000;--bad:#d70015;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--bg2:#161617;--fg:#f5f5f7;--mut:#a1a1a6;--bd:#3a3a3c;--card:#1c1c1e;--blue:#2997ff;--ok:#30d158;--warn:#ff9f0a;--bad:#ff453a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--bg2:#161617;--fg:#f5f5f7;--mut:#a1a1a6;--bd:#3a3a3c;--card:#1c1c1e;--blue:#2997ff;--ok:#30d158;--warn:#ff9f0a;--bad:#ff453a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--bd)}
+nav .logo{width:30px;height:30px}nav b{font-weight:600}nav small{color:var(--mut)}
+.pill{margin-inline-start:auto;font-size:12px;color:var(--mut);border:1px solid var(--bd);border-radius:980px;padding:3px 10px;white-space:nowrap}
+.hero{text-align:center;padding:52px 20px 20px;max-width:860px;margin:auto}
+.hero .logo{width:96px;height:96px;filter:drop-shadow(0 12px 26px rgba(0,0,0,.2))}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.12;letter-spacing:-.02em;margin:18px 0 10px;font-weight:700}
+h1 span{background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:clamp(17px,4vw,21px);margin:0 auto 22px;max-width:600px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:980px;padding:11px 22px;font:inherit;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:active{opacity:.8}.btn.s{background:transparent;color:var(--blue);border:1px solid var(--blue);padding:7px 16px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:980px;margin:28px auto 0;padding:0 16px}
+.tile{background:var(--bg2);border-radius:20px;padding:20px}.tile .i{width:30px;height:30px;color:var(--a)}
+.tile b{display:block;margin:8px 0 2px}.tile small{color:var(--mut);font-size:14px}
+main{max-width:980px;margin:34px auto;padding:0 16px}
+.card{background:var(--bg2);border-radius:22px;padding:20px;margin-bottom:16px}.card h2{margin:0 0 12px;font-size:24px;letter-spacing:-.01em;display:flex;gap:8px;align-items:center}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+input[type=checkbox]{width:auto}input[type=range]{padding:0;accent-color:var(--blue)}textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.sw{display:flex;gap:8px;align-items:center;color:var(--fg);font-size:15px;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:980px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;border:1px solid var(--bd);text-align:center;min-width:70px}th{background:var(--bg);font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.kpi div{background:var(--bg);border-radius:16px;padding:14px;color:var(--mut);font-size:14px}.kpi b{font-size:32px;display:block;letter-spacing:-.02em;color:var(--fg)}
+.bar{height:10px;border-radius:6px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2))}
+.line{display:grid;grid-template-columns:90px 1fr 56px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:14px;font-size:16px}
+.item{background:var(--bg);border-radius:14px;padding:12px 14px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.i{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mut{color:var(--mut)}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 16px 44px}
+:root{--a:#34c759;--a2:#00c7be}</style>
+</head>
+<body>
+<!-- MIT License. Open-source education tool for UAE schools. Runs fully in the browser; no data leaves the device. -->
+<nav><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="logo"><defs><linearGradient id="grsS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34c759"/><stop offset="1" stop-color="#00c7be"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#grsS)"/><path d="M16 18h32a4 4 0 014 4v16a4 4 0 01-4 4H32l-10 8v-8h-6a4 4 0 01-4-4V22a4 4 0 014-4z" fill="#fff"/><path d="M23 28h18M23 35h11" stroke="#34c759" stroke-width="3.5" stroke-linecap="round"/></svg><b>رسالة</b><small>Risala</small><a class="pill" href="../index.html" style="color:var(--fg);text-decoration:none">كل الأدوات</a></nav>
+<header class="hero"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="logo"><defs><linearGradient id="grsL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34c759"/><stop offset="1" stop-color="#00c7be"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#grsL)"/><path d="M16 18h32a4 4 0 014 4v16a4 4 0 01-4 4H32l-10 8v-8h-6a4 4 0 01-4-4V22a4 4 0 014-4z" fill="#fff"/><path d="M23 28h18M23 35h11" stroke="#34c759" stroke-width="3.5" stroke-linecap="round"/></svg><h1>رسائل أولياء الأمور<br><span>بلغتين وبلمسة</span></h1><p>اختر ملاحظات سريعة عن الطالب، واحصل على رسالة مهذبة بالعربية والإنجليزية.</p><a class="btn" href="#app">ابدأ الآن</a></header>
+<section class="tiles"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><b>ثنائية اللغة</b><small>عربي وإنجليزي في رسالة واحدة.</small></div><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><b>خصوصية كاملة</b><small>لا شيء يغادر جهازك.</small></div><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19z"/></svg><b>أسلوبك</b><small>رسمي أو ودّي مع ملاحظتك الشخصية.</small></div></section>
+<main id="app">
+<p role="note" style="margin:1rem auto;padding:.75rem 1rem;max-width:68rem">النسخة العامة للتجربة. استخدم بيانات وهمية فقط، ولا تدخل أسماء حقيقية أو سجلات مدرسية حسّاسة.</p>
+<section class="card"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5.2a3 3 0 010 5.6M18 14.3c1.8.8 3 2.6 3 4.7"/></svg> بيانات الطالب</h2>
+<div class="row"><div><label for="nm">اسم الطالب بالعربية</label><input id="nm" value="سالم"></div>
+<div><label>النوع</label><select id="gd"><option value="m">ولد</option><option value="f">بنت</option></select></div>
+<div><label for="sj">المادة بالعربية</label><input id="sj" value="الرياضيات"></div>
+<div><label for="tc">توقيع المعلم بالعربية</label><input id="tc" value="أ. منى"></div></div>
+<label>ملاحظات سريعة (اختر)</label><div class="chips" id="chips"></div>
+<div id="ar-note"><label for="nt">ملاحظة بالعربية (اختياري)</label><textarea id="nt" style="min-height:70px"></textarea></div>
+<div id="en-details" lang="en" dir="ltr">
+  <div class="row"><div><label for="nm-en">Student name in English</label><input id="nm-en" dir="auto"></div>
+  <div><label for="sj-en">Subject in English</label><input id="sj-en" dir="auto"></div>
+  <div><label for="tc-en">Teacher signature in English</label><input id="tc-en" dir="auto"></div></div>
+  <label for="nt-en">Additional note in English (optional)</label><textarea id="nt-en" style="min-height:70px"></textarea>
+</div>
+<div class="row"><div><label>اللغة</label><select id="lg"><option value="ar">العربية</option><option value="en">English</option><option value="both" selected>الاثنتان</option></select></div>
+<div><label>الأسلوب</label><select id="tn"><option value="f">رسمي</option><option value="w">ودّي</option></select></div></div></section>
+<section class="card"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg> الرسالة</h2><div class="out" id="out"><div id="out-ar" lang="ar" dir="rtl"></div><hr id="separator"><div id="out-en" lang="en" dir="ltr"></div></div><p><button class="btn" id="cp">نسخ الرسالة</button></p>
+<p class="mut" style="font-size:13px">تعمل الأداة بقوالب محلية دون إرسال أي بيانات؛ راجع الرسالة قبل إرسالها.</p></section>
+</main>
+<footer>يعمل بالكامل داخل متصفحك، ولا تُرسل أي بيانات إلى أي خادم · رسالة · MIT</footer>
+<script src="../assets/tools.js"></script>
+<script>
+
+
+const C=[
+ ['participation','مشاركة فعّالة',(n,m)=>`${m?'يتميّز':'تتميّز'} ${n} بمشاركته الفاعلة داخل الصف.`.replace('بمشاركته',m?'بمشاركته':'بمشاركتها'),(n)=>`${n} participates actively in class.`,1],
+ ['improve','تحسّن ملحوظ',(n,m)=>`لاحظنا تحسّنًا ملحوظًا في مستوى ${n}.`,(n)=>`We have seen clear improvement in ${n}’s progress.`,1],
+ ['reading','يحتاج دعمًا في القراءة',(n,m)=>`${m?'يحتاج':'تحتاج'} ${n} إلى دعم إضافي في القراءة.`,(n)=>`${n} would benefit from extra reading support.`,0],
+ ['homework','متابعة الواجبات',(n,m)=>`نرجو متابعة الواجبات المنزلية مع ${n}.`,(n)=>`Please help ${n} stay on top of homework.`,0],
+ ['absence','تكرار الغياب',(n,m)=>`نودّ لفت انتباهكم إلى تكرار غياب ${n}.`,(n)=>`We would like to draw your attention to ${n}’s repeated absences.`,0],
+ ['conduct','الانضباط الصفي',(n,m)=>`نحتاج إلى تعاونكم في دعم انضباط ${n} داخل الصف.`,(n)=>`We would appreciate your support with ${n}’s classroom conduct.`,0]];
+const on=new Set(['participation','improve']);
+$('#chips').innerHTML=C.map(c=>`<button class="chip${on.has(c[0])?' on':''}" data-k="${c[0]}" aria-pressed="${on.has(c[0])}">${c[1]}</button>`).join('');
+let message = "";
+function generate() {
+  const name = $("#nm").value.trim() || ($("#gd").value === "m" ? "الطالب" : "الطالبة");
+  const male = $("#gd").value === "m";
+  const subject = $("#sj").value.trim();
+  const signature = $("#tc").value.trim();
+  const informal = $("#tn").value === "w";
+  const language = $("#lg").value;
+  const note = $("#nt").value.trim();
+  const englishName = $("#nm-en").value.trim() || "your child";
+  const englishSubject = $("#sj-en").value.trim();
+  const englishSignature = $("#tc-en").value.trim();
+  const englishNote = $("#nt-en").value.trim();
+  const selected = C.filter(item => on.has(item[0])).sort((a, b) => b[4] - a[4]);
+  const arPoints = [...selected.map(item => item[2](name, male)), note].filter(Boolean).map(line => "• " + line).join("\n");
+  const enPoints = [...selected.map(item => item[3](englishName === "your child" ? "Your child" : englishName)), englishNote].filter(Boolean).map(line => "• " + line).join("\n");
+  const ar = [
+    informal ? "مرحبًا،" : "السلام عليكم ورحمة الله وبركاته،",
+    `ولي أمر ${male ? "الطالب" : "الطالبة"} الكريم،`,
+    `نودّ إطلاعكم على ملخص عن ${male ? "ابنكم" : "ابنتكم"} ${name}${subject ? " في مادة " + subject : ""}.`,
+    arPoints,
+    informal ? "نشكر لكم دعمكم الدائم." : "نشكر لكم حسن تعاونكم.",
+    signature
+  ].filter(Boolean).join("\n\n");
+  const en = [
+    informal ? "Hello," : "Dear Parent or Guardian,",
+    `Here is a quick update on ${englishName}${englishSubject ? " in " + englishSubject : ""}.`,
+    enPoints,
+    informal ? "Thank you for your continued support." : "Thank you for your cooperation.",
+    englishSignature
+  ].filter(Boolean).join("\n\n");
+  $("#out-ar").textContent = ar;
+  $("#out-en").textContent = en;
+  $("#out-ar").hidden = $("#ar-note").hidden = language === "en";
+  $("#out-en").hidden = $("#en-details").hidden = language === "ar";
+  $("#separator").hidden = language !== "both";
+  message = language === "ar" ? ar : language === "en" ? en : ar + "\n\n———\n\n" + en;
+}
+$("#chips").onclick = event => {
+  const button = event.target.closest("[data-k]");
+  if (!button) return;
+  const key = button.dataset.k;
+  if (on.has(key)) on.delete(key);
+  else on.add(key);
+  button.classList.toggle("on", on.has(key));
+  button.setAttribute("aria-pressed", on.has(key));
+  generate();
+};
+for (const id of ["nm", "gd", "sj", "tc", "nt", "nm-en", "sj-en", "tc-en", "nt-en", "lg", "tn"]) {
+  $("#" + id).addEventListener("input", generate);
+}
+$("#cp").onclick = event => copy(message, event.currentTarget);
+generate();
+
+</script>
+</body>
+</html>
