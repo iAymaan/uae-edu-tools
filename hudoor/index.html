@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حضور · Hudoor</title>
+<meta name="claude:search" content="لوحة متابعة الحضور والتسرب المبكر في المدارس: ترفع ملف CSV فتعرض نسب الحضور لكل فصل والطلاب المعرّضين للخطر بسبب الغياب أو التأخر، وتعمل محلياً دون رفع البيانات.">
+<style>
+:root{--bg:#fff;--bg2:#f5f5f7;--fg:#1d1d1f;--mut:#6e6e73;--bd:#d2d2d7;--card:#fff;--blue:#0071e3;--ok:#248a3d;--warn:#b25000;--bad:#d70015;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--bg2:#161617;--fg:#f5f5f7;--mut:#a1a1a6;--bd:#3a3a3c;--card:#1c1c1e;--blue:#2997ff;--ok:#30d158;--warn:#ff9f0a;--bad:#ff453a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--bg2:#161617;--fg:#f5f5f7;--mut:#a1a1a6;--bd:#3a3a3c;--card:#1c1c1e;--blue:#2997ff;--ok:#30d158;--warn:#ff9f0a;--bad:#ff453a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--bd)}
+nav .logo{width:30px;height:30px}nav b{font-weight:600}nav small{color:var(--mut)}
+.pill{margin-inline-start:auto;font-size:12px;color:var(--mut);border:1px solid var(--bd);border-radius:980px;padding:3px 10px;white-space:nowrap}
+.hero{text-align:center;padding:52px 20px 20px;max-width:860px;margin:auto}
+.hero .logo{width:96px;height:96px;filter:drop-shadow(0 12px 26px rgba(0,0,0,.2))}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.12;letter-spacing:-.02em;margin:18px 0 10px;font-weight:700}
+h1 span{background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:clamp(17px,4vw,21px);margin:0 auto 22px;max-width:600px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:980px;padding:11px 22px;font:inherit;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:active{opacity:.8}.btn.s{background:transparent;color:var(--blue);border:1px solid var(--blue);padding:7px 16px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:980px;margin:28px auto 0;padding:0 16px}
+.tile{background:var(--bg2);border-radius:20px;padding:20px}.tile .i{width:30px;height:30px;color:var(--a)}
+.tile b{display:block;margin:8px 0 2px}.tile small{color:var(--mut);font-size:14px}
+main{max-width:980px;margin:34px auto;padding:0 16px}
+.card{background:var(--bg2);border-radius:22px;padding:20px;margin-bottom:16px}.card h2{margin:0 0 12px;font-size:24px;letter-spacing:-.01em;display:flex;gap:8px;align-items:center}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+input[type=checkbox]{width:auto}input[type=range]{padding:0;accent-color:var(--blue)}textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.sw{display:flex;gap:8px;align-items:center;color:var(--fg);font-size:15px;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:980px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;border:1px solid var(--bd);text-align:center;min-width:70px}th{background:var(--bg);font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.kpi div{background:var(--bg);border-radius:16px;padding:14px;color:var(--mut);font-size:14px}.kpi b{font-size:32px;display:block;letter-spacing:-.02em;color:var(--fg)}
+.bar{height:10px;border-radius:6px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2))}
+.line{display:grid;grid-template-columns:90px 1fr 56px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:14px;font-size:16px}
+.item{background:var(--bg);border-radius:14px;padding:12px 14px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.i{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mut{color:var(--mut)}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 16px 44px}
+:root{--a:#ff453a;--a2:#ff9f0a}</style>
+</head>
+<body>
+<!-- MIT License. Open-source education tool for UAE schools. Runs fully in the browser; no data leaves the device. -->
+<nav><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="logo"><defs><linearGradient id="ghdS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff453a"/><stop offset="1" stop-color="#ff9f0a"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ghdS)"/><rect x="14" y="34" width="9" height="16" rx="3.5" fill="#fff" opacity=".6"/><rect x="27" y="24" width="9" height="26" rx="3.5" fill="#fff" opacity=".8"/><rect x="40" y="14" width="9" height="36" rx="3.5" fill="#fff"/></svg><b>حضور</b><small>Hudoor</small><a class="pill" href="../index.html" style="color:var(--fg);text-decoration:none">كل الأدوات</a></nav>
+<header class="hero"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="logo"><defs><linearGradient id="ghdL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff453a"/><stop offset="1" stop-color="#ff9f0a"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#ghdL)"/><rect x="14" y="34" width="9" height="16" rx="3.5" fill="#fff" opacity=".6"/><rect x="27" y="24" width="9" height="26" rx="3.5" fill="#fff" opacity=".8"/><rect x="40" y="14" width="9" height="36" rx="3.5" fill="#fff"/></svg><h1>اكتشف التعثّر<br><span>قبل أن يحدث</span></h1><p>ارفع سجل الحضور، وستعرف من يحتاج متابعة من الطلاب قبل أن يتفاقم الغياب.</p><a class="btn" href="#app">ابدأ الآن</a></header>
+<section class="tiles"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg><b>إنذار مبكر</b><small>يرصد الغياب المتتابع والمتكرر.</small></div><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><rect x="8" y="12" width="3" height="5" rx="1"/><rect x="13" y="8" width="3" height="9" rx="1"/></svg><b>صورة واضحة</b><small>نسب الحضور لكل فصل ويوم.</small></div><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><b>بياناتك عندك</b><small>يعالج الملف داخل متصفحك فقط.</small></div></section>
+<main id="app">
+<p role="note" style="margin:1rem auto;padding:.75rem 1rem;max-width:68rem">النسخة العامة للتجربة. استخدم بيانات وهمية فقط، ولا تدخل أسماء حقيقية أو سجلات مدرسية حسّاسة.</p>
+<section class="card"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg> البيانات</h2>
+<p class="mut" style="font-size:14px">يرجى استخدام الأعمدة بالترتيب: الطالب، الفصل، التاريخ (YYYY-MM-DD)، الحالة (P حاضر · A غائب · L متأخر). يحتسب التأخر ضمن الحضور ويعرضه أيضًا منفصلًا.</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn" id="demo">جرّب بيانات تجريبية</button><button class="btn s" id="tpl">نسخ قالب CSV</button>
+<input type="file" id="fl" accept=".csv,text/csv" style="max-width:260px"></div><p id="msg" class="mut" role="status"></p></section>
+<section class="card" id="dash" hidden><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16"/><rect x="8" y="12" width="3" height="5" rx="1"/><rect x="13" y="8" width="3" height="9" rx="1"/></svg> نظرة عامة</h2><div class="kpi" id="kpi"></div></section>
+<section class="card" id="d2" hidden><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> الفصول وأيام الأسبوع</h2><div class="row"><div><b>نسبة الحضور لكل فصل</b><div id="cb"></div></div><div><b>الغياب حسب اليوم</b><div id="wb"></div></div></div></section>
+<section class="card" id="d3" hidden><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg> طلاب يحتاجون متابعة</h2>
+<div class="row"><div><label>الفصل</label><select id="fc"></select></div><div><label>بحث</label><input id="q" placeholder="اسم الطالب"></div></div>
+<div class="scroll" style="margin-top:12px"><table id="tb"></table></div><p class="mut">مؤشرات متابعة داخلية. يشير «خطر مرتفع» إلى غياب 15% فأكثر أو 3 أيام متتالية على الأقل بحسب أيام الفصل الظاهرة في الملف. تبدأ «المتابعة» عند غياب 8% أو تأخر 5 أيام.</p></section>
+</main>
+<footer>يعمل بالكامل داخل متصفحك، ولا تُرسل أي بيانات إلى أي خادم · حضور · MIT</footer>
+<script src="../assets/tools.js"></script>
+<script>
+
+
+const WD=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];let AN=null;
+const fmt=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function demo(){const r=rng(7),cls=['6A','6B','7A','7B'],rows=[],days=[];const dt=new Date(2026,8,7);
+ while(days.length<40){if(dt.getDay()>0&&dt.getDay()<6)days.push(new Date(dt));dt.setDate(dt.getDate()+1)}
+ for(let i=0;i<48;i++){const c=cls[i%4],pa=i%11===0?.22:i%7===0?.12:.04,pl=i%9===0?.2:.05;
+  days.forEach((d,k)=>{let s='P';const x=r();if(i%13===0&&k>=20&&k<=23)s='A';else if(x<pa)s='A';else if(x<pa+pl)s='L';rows.push({n:'طالب '+(i+1),c,d:fmt(d),s})})}
+ return rows}
+const MAP = new Map(Object.entries({ p: "P", a: "A", l: "L", حاضر: "P", غائب: "A", متأخر: "L", present: "P", absent: "A", late: "L" }));
+function parse(text) {
+  let sourceRows = [];
+  let best = 0;
+  for (const delimiter of [",", ";", "\t"]) {
+    try {
+      const candidate = parseCsv(text, delimiter).filter(row => row.some(value => value.trim()));
+      const shaped = candidate.filter(row => row.length === 4).length;
+      if (shaped <= best) continue;
+      sourceRows = candidate;
+      best = shaped;
+    } catch {}
+  }
+  const unique = new Map();
+  const disputed = new Set();
+  let invalid = 0;
+  let duplicates = 0;
+  for (const [index, row] of sourceRows.entries()) {
+    const [n, c, d, raw] = row.map(value => value.trim());
+    const status = MAP.get(raw?.toLowerCase());
+    if (index === 0 && ["الطالب", "اسم الطالب", "student", "name", "student name"].includes(n?.toLowerCase()) && /^(?:التاريخ|date)$/i.test(d)) continue;
+    if (row.length !== 4 || !n || !c || !validDate(d || "") || !status) { invalid++; continue; }
+    const key = JSON.stringify([n, c, d]);
+    if (!unique.has(key)) unique.set(key, { n, c, d, s: status });
+    else if (unique.get(key).s === status) duplicates++;
+    else disputed.add(key);
+  }
+  for (const key of disputed) unique.delete(key);
+  return { rows: [...unique.values()], invalid, duplicates, conflicts: disputed.size };
+}
+
+function analyze(rows) {
+  const by = new Map(), classDates = new Map(), cl = Object.create(null), wd = Array(7).fill(0);
+  for (const row of rows) {
+    const key = JSON.stringify([row.n, row.c]);
+    if (!by.has(key)) by.set(key, []);
+    by.get(key).push(row);
+    if (!classDates.has(row.c)) classDates.set(row.c, new Set());
+    classDates.get(row.c).add(row.d);
+    const stats = cl[row.c] ??= { t: 0, a: 0 };
+    stats.t++;
+    if (row.s === "A") { stats.a++; wd[new Date(row.d + "T00:00:00Z").getUTCDay()]++; }
+  }
+  const position = new Map([...classDates].map(([name, dates]) => [name, new Map([...dates].sort().map((date, index) => [date, index]))]));
+  const st = [...by.values()].map(student => {
+    student.sort((a, b) => a.d.localeCompare(b.d));
+    const { n, c } = student[0];
+    let A = 0, L = 0, mx = 0, run = 0, last = -2;
+    for (const row of student) {
+      const current = position.get(c).get(row.d);
+      if (row.s === "A") { A++; run = current === last + 1 ? run + 1 : 1; mx = Math.max(mx, run); }
+      else { run = 0; if (row.s === "L") L++; }
+      last = current;
+    }
+    const pct = A / student.length * 100;
+    const risk = pct >= 15 || mx >= 3 ? 2 : pct >= 8 || L >= 5 ? 1 : 0;
+    return { n, c, A, L, mx, pct, risk };
+  });
+  return { st, cl, wd };
+}
+function show(rows, message){
+ AN=analyze(rows);$('#msg').textContent=message;['#dash','#d2','#d3'].forEach(s=>$(s).hidden=false);
+ const tot=Object.values(AN.cl).reduce((a,c)=>({t:a.t+c.t,a:a.a+c.a}),{t:0,a:0}),hi=AN.st.filter(s=>s.risk===2).length,md=AN.st.filter(s=>s.risk===1).length;
+ $('#kpi').innerHTML=`<div><b>${AN.st.length}</b>طالب</div><div><b>${(100-tot.a/tot.t*100).toFixed(1)}%</b>نسبة الحضور</div><div><b class="bad">${hi}</b>خطر مرتفع</div><div><b class="warn">${md}</b>يحتاج متابعة</div>`;
+ $('#cb').innerHTML=Object.entries(AN.cl).sort().map(([c,v])=>{const p=100-v.a/v.t*100;return`<div class="line"><span>${esc(c)}</span><div class="bar"><i style="width:${p}%"></i></div><span>${p.toFixed(0)}%</span></div>`}).join('');
+ const mx=Math.max(1,...AN.wd);$('#wb').innerHTML=[1,2,3,4,5].map(i=>`<div class="line"><span>${WD[i]}</span><div class="bar"><i style="width:${AN.wd[i]/mx*100}%"></i></div><span>${AN.wd[i]}</span></div>`).join('');
+ $('#fc').innerHTML='<option value="">كل الفصول</option>'+Object.keys(AN.cl).sort().map(c=>`<option>${esc(c)}</option>`).join('');list()}
+function list(){const f=$('#fc').value,q=$('#q').value.trim();
+ const L=AN.st.filter(s=>s.risk>0&&(!f||s.c===f)&&(!q||s.n.includes(q))).sort((a,b)=>b.risk-a.risk||b.pct-a.pct);
+ $('#tb').innerHTML='<tr><th>الطالب</th><th>الفصل</th><th>الغياب</th><th>أطول غياب متتالٍ</th><th>التأخر</th><th>الحالة</th></tr>'+
+ (L.length?L.map(s=>`<tr><td>${esc(s.n)}</td><td>${esc(s.c)}</td><td>${s.A} (${s.pct.toFixed(0)}%)</td><td>${s.mx}</td><td>${s.L}</td><td class="${s.risk===2?'bad':'warn'}">${s.risk===2?'خطر مرتفع':'متابعة'}</td></tr>`).join(''):'<tr><td colspan="6" class="ok">لا يوجد طلاب في هذه الفئة</td></tr>')}
+let request = 0;
+$('#demo').onclick = () => {
+  request++;
+  $('#fl').value = '';
+  const rows = demo();
+  show(rows, `بيانات تجريبية · ${rows.length} سجلًا.`);
+};
+$('#fc').onchange = $('#q').oninput = () => AN && list();
+$('#fl').onchange = async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  const current = ++request;
+  AN = null;
+  ['#dash', '#d2', '#d3'].forEach(selector => $(selector).hidden = true);
+  $('#msg').textContent = 'جارٍ قراءة الملف…';
+  try {
+    const result = parse(await file.text());
+    if (current !== request) return;
+    const { rows, invalid, duplicates, conflicts } = result;
+    const rejected = [invalid && `${invalid} غير صالح`, duplicates && `${duplicates} مكرر مطابق`, conflicts && `${conflicts} مجموعة متعارضة استُبعدت`].filter(Boolean);
+    const details = rejected.length ? ` · ${rejected.join('، ')}` : '';
+    if (!rows.length) {
+      $('#msg').textContent = 'لم أجد صفوفًا صالحة' + details + '. راجع الأعمدة والتواريخ والحالات.';
+      return;
+    }
+    $('#q').value = '';
+    show(rows, `${file.name} · تمت قراءة ${rows.length} سجلًا${details}.`);
+  } catch (error) {
+    if (current === request) $('#msg').textContent = 'تعذّر قراءة الملف. ' + error.message;
+  }
+};
+$('#tpl').onclick = event => copy('الطالب,الفصل,التاريخ,الحالة\nسالم,6A,2026-09-07,P\nسالم,6A,2026-09-08,A\nمريم,6A,2026-09-07,L', event.currentTarget);
+</script>
+</body>
+</html>
