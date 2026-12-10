@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>جدول · Jadwal</title>
+<meta name="claude:search" content="مولّد جدول مدرسي ذكي بالعربية: يوزع حصص المعلمين والفصول دون تعارض، مع وضع رمضان والجمعة المختصرة. أداة مفتوحة المصدر تشبه برامج التوقيت المدرسي بواجهة بسيطة.">
+<style>
+:root{--bg:#fff;--bg2:#f5f5f7;--fg:#1d1d1f;--mut:#6e6e73;--bd:#d2d2d7;--card:#fff;--blue:#0071e3;--ok:#248a3d;--warn:#b25000;--bad:#d70015;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--bg2:#161617;--fg:#f5f5f7;--mut:#a1a1a6;--bd:#3a3a3c;--card:#1c1c1e;--blue:#2997ff;--ok:#30d158;--warn:#ff9f0a;--bad:#ff453a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--bg2:#161617;--fg:#f5f5f7;--mut:#a1a1a6;--bd:#3a3a3c;--card:#1c1c1e;--blue:#2997ff;--ok:#30d158;--warn:#ff9f0a;--bad:#ff453a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.47 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Arabic","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--bd)}
+nav .logo{width:30px;height:30px}nav b{font-weight:600}nav small{color:var(--mut)}
+.pill{margin-inline-start:auto;font-size:12px;color:var(--mut);border:1px solid var(--bd);border-radius:980px;padding:3px 10px;white-space:nowrap}
+.hero{text-align:center;padding:52px 20px 20px;max-width:860px;margin:auto}
+.hero .logo{width:96px;height:96px;filter:drop-shadow(0 12px 26px rgba(0,0,0,.2))}
+h1{font-size:clamp(34px,8vw,58px);line-height:1.12;letter-spacing:-.02em;margin:18px 0 10px;font-weight:700}
+h1 span{background:linear-gradient(90deg,var(--a),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-size:clamp(17px,4vw,21px);margin:0 auto 22px;max-width:600px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:980px;padding:11px 22px;font:inherit;font-size:16px;cursor:pointer;text-decoration:none}
+.btn:active{opacity:.8}.btn.s{background:transparent;color:var(--blue);border:1px solid var(--blue);padding:7px 16px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:980px;margin:28px auto 0;padding:0 16px}
+.tile{background:var(--bg2);border-radius:20px;padding:20px}.tile .i{width:30px;height:30px;color:var(--a)}
+.tile b{display:block;margin:8px 0 2px}.tile small{color:var(--mut);font-size:14px}
+main{max-width:980px;margin:34px auto;padding:0 16px}
+.card{background:var(--bg2);border-radius:22px;padding:20px;margin-bottom:16px}.card h2{margin:0 0 12px;font-size:24px;letter-spacing:-.01em;display:flex;gap:8px;align-items:center}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px 12px}
+input[type=checkbox]{width:auto}input[type=range]{padding:0;accent-color:var(--blue)}textarea{min-height:110px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.sw{display:flex;gap:8px;align-items:center;color:var(--fg);font-size:15px;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid var(--bd);background:var(--bg);color:var(--fg);border-radius:980px;padding:6px 14px;cursor:pointer;font:inherit;font-size:14px}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px;border:1px solid var(--bd);text-align:center;min-width:70px}th{background:var(--bg);font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.kpi div{background:var(--bg);border-radius:16px;padding:14px;color:var(--mut);font-size:14px}.kpi b{font-size:32px;display:block;letter-spacing:-.02em;color:var(--fg)}
+.bar{height:10px;border-radius:6px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2))}
+.line{display:grid;grid-template-columns:90px 1fr 56px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.out{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:14px;font-size:16px}
+.item{background:var(--bg);border-radius:14px;padding:12px 14px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.i{width:1.2em;height:1.2em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ok{color:var(--ok)}.warn{color:var(--warn)}.bad{color:var(--bad)}.mut{color:var(--mut)}
+[hidden]{display:none!important}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:30px 16px 44px}
+:root{--a:#0a84ff;--a2:#5e5ce6}</style>
+<style>button:disabled{opacity:.5;cursor:not-allowed}</style>
+</head>
+<body>
+<!-- MIT License. Open-source education tool for UAE schools. Runs fully in the browser; no data leaves the device. -->
+<nav><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="logo"><defs><linearGradient id="gjdS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#gjdS)"/><g fill="#fff"><rect x="14" y="14" width="11" height="11" rx="3.5" opacity="0.55"/><rect x="14" y="27" width="11" height="11" rx="3.5" opacity="0.7000000000000001"/><rect x="14" y="40" width="11" height="11" rx="3.5" opacity="0.8500000000000001"/><rect x="27" y="14" width="11" height="11" rx="3.5" opacity="0.7000000000000001"/><rect x="27" y="27" width="11" height="11" rx="3.5" opacity="0.8500000000000001"/><rect x="27" y="40" width="11" height="11" rx="3.5" opacity="1.0"/><rect x="40" y="14" width="11" height="11" rx="3.5" opacity="0.8500000000000001"/><rect x="40" y="27" width="11" height="11" rx="3.5" opacity="1.0"/><rect x="40" y="40" width="11" height="11" rx="3.5" opacity="0.55"/></g></svg><b>جدول</b><small>Jadwal</small><a class="pill" href="../index.html" style="color:var(--fg);text-decoration:none">كل الأدوات</a></nav>
+<header class="hero"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="logo"><defs><linearGradient id="gjdL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#5e5ce6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#gjdL)"/><g fill="#fff"><rect x="14" y="14" width="11" height="11" rx="3.5" opacity="0.55"/><rect x="14" y="27" width="11" height="11" rx="3.5" opacity="0.7000000000000001"/><rect x="14" y="40" width="11" height="11" rx="3.5" opacity="0.8500000000000001"/><rect x="27" y="14" width="11" height="11" rx="3.5" opacity="0.7000000000000001"/><rect x="27" y="27" width="11" height="11" rx="3.5" opacity="0.8500000000000001"/><rect x="27" y="40" width="11" height="11" rx="3.5" opacity="1.0"/><rect x="40" y="14" width="11" height="11" rx="3.5" opacity="0.8500000000000001"/><rect x="40" y="27" width="11" height="11" rx="3.5" opacity="1.0"/><rect x="40" y="40" width="11" height="11" rx="3.5" opacity="0.55"/></g></svg><h1>جدولك المدرسي،<br><span>جاهز في ثوانٍ</span></h1><p>يوزّع حصص المعلمين والفصول بلا تعارض، ويدعم وضع رمضان والجمعة المختصرة.</p><a class="btn" href="#app">ابدأ الآن</a></header>
+<section class="tiles"><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13h6l-1 8 8-10h-6z"/></svg><b>سريع</b><small>يعرض الحصص المجدولة والحصص المتبقية.</small></div><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg><b>رمضان والجمعة</b><small>جداول مختصرة جاهزة للتبديل.</small></div><div class="tile"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg><b>بلا تعارض</b><small>لا معلم ولا فصل في مكانين.</small></div></section>
+<main id="app">
+<p role="note" style="margin:1rem auto;padding:.75rem 1rem;max-width:68rem">النسخة العامة للتجربة. استخدم بيانات وهمية فقط، ولا تدخل أسماء حقيقية أو سجلات مدرسية حسّاسة.</p>
+<section class="card"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> المدخلات</h2>
+<div class="row"><div><label>الفصول (سطر أو فاصلة)</label><textarea id="cls">7A, 7B, 8A, 8B</textarea></div></div>
+<label>المادة | الساعات أسبوعياً | المعلمون (افصل بفاصلة)</label>
+<textarea id="sub" style="min-height:190px">الرياضيات | 5 | أحمد، سارة
+العربية | 5 | منى، خالد
+English | 5 | Laura, James
+العلوم | 4 | ليلى، عمر
+التربية الإسلامية | 3 | يوسف
+الدراسات الاجتماعية | 2 | ناصر
+التربية البدنية | 2 | حمد
+الفنون | 1 | ريم</textarea>
+<div class="row"><div><label>الحصص يومياً</label><select id="per"><option>6</option><option selected>7</option><option>8</option></select></div>
+<label class="sw"><input type="checkbox" id="fri" checked> الجمعة مختصرة (4 حصص)</label>
+<label class="sw"><input type="checkbox" id="ram"> وضع رمضان (5 حصص)</label></div>
+<p><button class="btn" id="go">أنشئ الجدول</button></p></section>
+<section class="card"><h2><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> الجدول</h2><p id="st" class="mut" role="status"></p>
+<div class="row"><div><label>العرض حسب</label><select id="vk"><option value="c">الفصل</option><option value="t">المعلم</option></select></div>
+<div><label>الاسم</label><select id="vi"></select></div></div>
+<div class="scroll" style="margin:14px 0"><table id="tbl"></table></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn s" id="cp">نسخ الجدول المعروض كـ CSV</button>
+<button class="btn s" id="export">تنزيل جدول المدرسة لبديل</button></div>
+<p class="mut" id="export-hint" style="font-size:13px"></p></section>
+</main>
+<footer>يعمل بالكامل داخل متصفحك، ولا تُرسل أي بيانات إلى أي خادم · جدول · MIT</footer>
+<script src="../assets/tools.js"></script>
+<script>
+
+
+const DAYS = ["الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+const slotKey = (name, day, period) => JSON.stringify([name, day, period]);
+const slots = (day, periods, shortFriday) => day === 4 && shortFriday ? Math.min(4, periods) : periods;
+let result = null;
+
+function parsePlan() {
+  const classes = [...new Set($("#cls").value.split(/[\n,،]+/).map(name => name.trim()).filter(Boolean))];
+  if (!classes.length) throw new Error("أدخل فصلًا واحدًا على الأقل.");
+  const subjects = [];
+  for (const [index, line] of $("#sub").value.split("\n").entries()) {
+    if (!line.trim()) continue;
+    const [name, hoursText, teacherText, ...extra] = line.split("|").map(value => value.trim());
+    const hours = Number(hoursText);
+    const teachers = [...new Set((teacherText || "").split(/[,،]/).map(value => value.trim()).filter(Boolean))];
+    if (!name || !/^\d+$/.test(hoursText || "") || !Number.isSafeInteger(hours) || extra.length || (hours && !teachers.length)) {
+      throw new Error(`راجع سطر المادة ${index + 1}. أدخل اسم المادة وعدد الحصص ومعلمًا لكل مادة لها حصص.`);
+    }
+    if (subjects.some(subject => subject.name === name)) throw new Error(`المادة «${name}» مكررة.`);
+    if (hours) subjects.push({ name, hours, teachers });
+  }
+  if (!subjects.length) throw new Error("أدخل مادة واحدة على الأقل لها حصص.");
+  return { classes, subjects };
+}
+
+function schedule(plan, periods, shortFriday, required) {
+  let best;
+  const heavy = new Set(["الرياضيات", "العربية", "English", "العلوم"]);
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const random = rng(attempt * 7919 + 13);
+    const loads = new Map();
+    const lessons = [];
+    for (const classroom of plan.classes) {
+      for (const { name, hours, teachers } of plan.subjects) {
+        const ranked = teachers.map(teacher => ({ teacher, load: (loads.get(teacher) || 0) + random() }));
+        ranked.sort((a, b) => a.load - b.load);
+        const teacher = ranked[0].teacher;
+        loads.set(teacher, (loads.get(teacher) || 0) + hours);
+        for (let index = 0; index < hours; index++) {
+          lessons.push({ classroom, name, teacher, weight: hours + (loads.get(teacher) || 0) * 0.2 + random() * 8 });
+        }
+      }
+    }
+    if (attempt === 0) lessons.sort((a, b) => a.weight - b.weight);
+    else lessons.sort((a, b) => b.weight - a.weight);
+    const byClass = new Map();
+    const byTeacher = new Map();
+    const placed = [];
+    const missed = [];
+    for (const lesson of lessons) {
+      let choice;
+      for (let day = 0; day < DAYS.length; day++) {
+        let repeated = 0;
+        for (let period = 0; period < slots(day, periods, shortFriday); period++) {
+          if (byClass.get(slotKey(lesson.classroom, day, period))?.name === lesson.name) repeated++;
+        }
+        for (let period = 0; period < slots(day, periods, shortFriday); period++) {
+          if (byClass.has(slotKey(lesson.classroom, day, period)) || byTeacher.has(slotKey(lesson.teacher, day, period))) continue;
+          const score = repeated * 20 + random() * 4 + (heavy.has(lesson.name) ? period * 1.3 : (period < 2 ? 2 : 0));
+          if (!choice || score < choice.score) choice = { day, period, score };
+        }
+      }
+      if (!choice) missed.push(lesson);
+      else {
+        const { day, period } = choice;
+        const placedLesson = { ...lesson, day, period };
+        byClass.set(slotKey(lesson.classroom, day, period), placedLesson);
+        byTeacher.set(slotKey(lesson.teacher, day, period), placedLesson);
+        placed.push(placedLesson);
+      }
+    }
+    if (!best || missed.length < best.missed.length) best = { byClass, byTeacher, placed, missed, periods, shortFriday, required, ...plan };
+    if (!missed.length) break;
+  }
+  return best;
+}
+
+function updateControls() {
+  const enabled = Boolean(result);
+  $("#cp").disabled = !enabled;
+  $("#export").disabled = !enabled || result.missed.length > 0;
+  $("#vk").disabled = $("#vi").disabled = !enabled;
+  $("#export-hint").textContent = !enabled ? "أنشئ الجدول أولًا." : result.missed.length ?
+    "يتاح ملف «بديل» بعد جدولة كل الحصص لتجنّب اقتراح معلم له حصة غير مجدولة." :
+    "استورد هذا الملف في «بديل» لتغطية الحصص من جدول مدرستك.";
+}
+
+function build() {
+  result = null;
+  $("#tbl").replaceChildren();
+  $("#vi").replaceChildren();
+  updateControls();
+  try {
+    const plan = parsePlan();
+    const periods = $("#ram").checked ? 5 : Number($("#per").value);
+    const shortFriday = $("#fri").checked;
+    const capacity = DAYS.reduce((total, _, day) => total + slots(day, periods, shortFriday), 0);
+    const perClass = plan.subjects.reduce((total, subject) => total + subject.hours, 0);
+    if (perClass > capacity) throw new Error(`المطلوب ${perClass} حصة لكل فصل (${perClass * plan.classes.length} إجمالًا)، والمتاح ${capacity} فقط لكل فصل. راجع الحصص المدخلة أو أوقات الدوام.`);
+    const required = perClass * plan.classes.length;
+    result = schedule(plan, periods, shortFriday, required);
+    const misses = new Map();
+    for (const lesson of result.missed) {
+      const label = `${lesson.classroom} · ${lesson.name}`;
+      misses.set(label, (misses.get(label) || 0) + 1);
+    }
+    $("#st").textContent = `تم توزيع ${result.placed.length} من ${required} حصة مطلوبة. تعارضات الحصص المجدولة: 0.` +
+      (misses.size ? ` تعذّر توزيع ${result.missed.length} حصة (${[...misses].map(([name, count]) => `${name} × ${count}`).join("، ")}). راجع أعداد المعلمين والحصص.` : "");
+    fillNames();
+  } catch (error) {
+    $("#st").textContent = error.message;
+  }
+  updateControls();
+}
+
+function fillNames() {
+  if (!result) return;
+  const names = $("#vk").value === "c" ? result.classes : [...new Set(result.subjects.flatMap(subject => subject.teachers))];
+  $("#vi").innerHTML = names.map(name => `<option>${esc(name)}</option>`).join("");
+  draw();
+}
+
+function displayedRows() {
+  const byClass = $("#vk").value === "c";
+  const name = $("#vi").value;
+  const index = byClass ? result.byClass : result.byTeacher;
+  return DAYS.map((day, d) => [day, ...Array.from({ length: result.periods }, (_, p) => {
+    if (p >= slots(d, result.periods, result.shortFriday)) return "—";
+    const lesson = index.get(slotKey(name, d, p));
+    return lesson ? `${lesson.name} (${byClass ? lesson.teacher : lesson.classroom})` : "";
+  })]);
+}
+
+function draw() {
+  const header = Array.from({ length: result.periods }, (_, p) => `<th scope="col">${p + 1}</th>`).join("");
+  $("#tbl").innerHTML = `<tr><th scope="col">اليوم</th>${header}</tr>` + displayedRows().map(([day, ...periods]) =>
+    `<tr><th scope="row">${day}</th>${periods.map(period => `<td>${esc(period)}</td>`).join("")}</tr>`).join("");
+}
+
+$("#go").onclick = build;
+$("#vk").onchange = fillNames;
+$("#vi").onchange = draw;
+for (const input of ["#cls", "#sub", "#ram", "#per", "#fri"]) {
+  $(input).addEventListener("input", () => {
+    if (!result) return;
+    result = null;
+    $("#tbl").replaceChildren();
+    $("#vi").replaceChildren();
+    $("#st").textContent = "تغيّرت المدخلات. أنشئ الجدول مرة أخرى.";
+    updateControls();
+  });
+}
+$("#cp").onclick = event => {
+  if (!result) return;
+  const headers = ["اليوم", ...Array.from({ length: result.periods }, (_, p) => p + 1)];
+  copy(csv([headers, ...displayedRows()].map(row => row.map(spreadsheetCell))), event.currentTarget);
+};
+$("#export").onclick = () => {
+  if (!result || result.missed.length) return;
+  const lessons = [...result.placed].sort((a, b) => a.day - b.day || a.period - b.period);
+  const schedule = lessons.map(({ day, period, classroom, name, teacher }) => [DAYS[day], period + 1, classroom, name, teacher]);
+  download("school-timetable.csv", "\uFEFF" + csv([["اليوم", "الحصة", "الفصل", "المادة", "المعلم"], ...schedule]), "text/csv;charset=utf-8");
+};
+build();
+
+</script>
+</body>
+</html>
