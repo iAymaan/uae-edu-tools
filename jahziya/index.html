@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="تقييم ذاتي للمدارس الحكومية والخاصة وفق بنود الرقابة العامة 2026–2027.">
+<title>جاهزية | أدوات المدرسة</title>
+<link rel="stylesheet" href="../assets/workspace.css">
+<script defer src="../assets/tools.js"></script>
+<script defer src="standards.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+<header class="topbar"><div class="shell bar-inner">
+  <a class="brand" href="../index.html"><span class="brand-icon" aria-hidden="true">✓</span> أدوات المدرسة</a>
+  <a class="quiet-link" href="../index.html#tools">كل الأدوات</a>
+</div></header>
+<main class="shell" id="main">
+<p role="note" style="margin:1rem auto;padding:.75rem 1rem;max-width:68rem">النسخة العامة للتجربة. استخدم بيانات وهمية فقط، ولا تدخل أسماء حقيقية أو سجلات مدرسية حسّاسة.</p>
+  <header class="intro">
+    <div><p class="eyebrow">الرقابة العامة · 2026–2027</p><h1>جاهزية المدرسة</h1>
+      <p>قيّم البنود، وثّق الأدلة، وتابع الإجراءات قبل زيارة الرقابة.</p></div>
+    <div class="type-picker"><label for="type">نوع المدرسة</label>
+      <select id="type"><option value="pub">مدرسة حكومية</option><option value="pri">مدرسة خاصة</option></select>
+      <a id="guide" target="_blank" rel="noopener">دليل الوزارة ↗</a>
+    </div>
+  </header>
+
+  <section class="panel summary" aria-labelledby="summary-title">
+    <div class="section-heading"><div><h2 id="summary-title">ملخص التقييم الذاتي</h2>
+      <p id="coverage"></p></div><span id="saved" role="status">الحفظ على هذا المتصفح</span></div>
+    <div class="metrics" id="metrics" aria-live="polite"></div>
+    <details class="breakdown"><summary>التقدم حسب المجال وطريقة الحساب</summary>
+      <div id="domains"></div>
+      <p class="help">المطابقة = (المطابق + نصف الجزئي) ÷ البنود المقيّمة القابلة للتطبيق. الاكتمال = البنود المقيّمة القابلة للتطبيق ÷ البنود القابلة للتطبيق. تظهر البنود المستبعدة وأسبابها في التقرير. النسب مؤشرات داخلية للتقييم الذاتي.</p>
+    </details>
+  </section>
+
+  <details class="panel settings" id="settings">
+    <summary>بيانات التقييم والنسخ الاحتياطي</summary>
+    <div class="form-row">
+      <label>اسم المدرسة<input data-meta="school" maxlength="180" autocomplete="organization"></label>
+      <label>تاريخ التقييم<input data-meta="date" type="date"></label>
+      <label>اسم المُقيّم<input data-meta="reviewer" maxlength="180"></label>
+    </div>
+    <div class="actions">
+      <button class="button secondary" id="backup">تنزيل نسخة JSON</button>
+      <button class="button secondary" id="restore">استعادة نسخة</button>
+      <input type="file" accept=".json,application/json" id="import-file" hidden>
+      <button class="button danger" id="reset">مسح هذا التقييم</button>
+    </div>
+    <p class="help">النسخة تخص نوع المدرسة المحدد وتشمل البيانات والأدلة والإجراءات. استخدم مراجع الأدلة بدل نسخ السجلات الشخصية داخل الأداة.</p>
+  </details>
+
+  <section class="panel" aria-labelledby="criteria-title">
+    <div class="section-heading"><div><h2 id="criteria-title">البنود الرقابية</h2><p id="results" role="status"></p></div>
+      <button class="button" id="report-open">معاينة التقرير</button></div>
+    <div class="form-row filters">
+      <label>البحث<input type="search" id="query" placeholder="نص البند أو المجال أو رقمه"></label>
+      <label>المجال<select id="domain"></select></label>
+      <label>الحالة<select id="filter">
+        <option value="">كل الحالات</option><option value="pending">لم يُقيَّم</option>
+        <option value="issues">غير مطابق أو جزئي</option><option value="n">غير مطابق</option>
+        <option value="p">جزئي</option><option value="y">مطابق</option>
+        <option value="x">لا ينطبق</option><option value="missing">يحتاج إلى توثيق</option>
+        <option value="overdue">إجراء متأخر</option>
+      </select></label>
+    </div>
+    <div id="criteria"></div>
+  </section>
+
+  <section class="panel" id="report" hidden aria-labelledby="report-title">
+    <div class="section-heading"><h2 id="report-title" tabindex="-1">تقرير الرقابة الذاتية</h2>
+      <div class="actions no-print"><button class="button" id="print">طباعة / حفظ PDF</button>
+      <button class="button secondary" id="export-csv">تنزيل CSV</button>
+      <button class="button secondary" id="report-close">إغلاق</button></div></div>
+    <div id="report-content"></div>
+  </section>
+</main>
+<footer class="shell page-footer">أدوات المدرسة · تعمل داخل متصفحك</footer>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form method="dialog">
+    <h2 id="confirm-title"></h2><p id="confirm-text"></p>
+    <div class="actions"><button class="button secondary" value="cancel" autofocus>إلغاء</button>
+      <button class="button danger" value="apply" id="confirm-apply">تأكيد</button></div>
+  </form>
+</dialog>
+</body>
+</html>
